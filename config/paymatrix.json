@@ -1,0 +1,6 @@
+{
+  "clerk": { "label": "Clerk (sample)", "basic": 20000 },
+  "assistant": { "label": "Assistant (sample)", "basic": 30000 },
+  "deputy_superintendent": { "label": "Deputy Superintendent (sample)", "basic": 45000 },
+  "section_officer": { "label": "Section Officer (sample)", "basic": 65000 }
+}

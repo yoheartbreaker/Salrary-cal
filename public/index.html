@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Karnataka Govt Salary Calculator - Prototype</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Karnataka Govt Salary Calculator (Prototype)</h1>
+
+    <section class="card">
+      <h2>Employee Details</h2>
+      <label>Employee name
+        <input id="employeeName" type="text" placeholder="Employee name" />
+      </label>
+      <label>
+        Designation (sample)
+        <select id="designation"></select>
+      </label>
+
+      <label>Basic Pay (₹)
+        <input id="basic" type="number" value="20000" />
+      </label>
+
+      <div class="row">
+        <label>DA (%) <input id="da_percent" type="number" value="0" /></label>
+        <label>HRA (%) <input id="hra_percent" type="number" value="24" /></label>
+      </div>
+
+      <div class="card-small">
+        <h3>Allowances</h3>
+        <label>Special Allowance (₹) <input id="special" type="number" value="0" /></label>
+        <label>TA (₹) <input id="ta" type="number" value="0" /></label>
+        <label>Other Allowances (₹) <input id="other_allow" type="number" value="0" /></label>
+      </div>
+
+      <div class="card-small">
+        <h3>Deductions</h3>
+        <label>PF (%) of Basic <input id="pf_percent" type="number" value="12" /></label>
+        <label>Other deductions (₹) <input id="other_ded" type="number" value="0" /></label>
+      </div>
+
+      <div class="actions">
+        <button id="calc">Calculate & Save</button>
+        <button id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <h2>Salary Breakdown</h2>
+      <table id="breakdown" class="breakdown"><tbody></tbody></table>
+      <div class="net"><strong>Net Pay (₹):</strong> <span id="netPay">0</span></div>
+      <div style="margin-top:12px;">
+        <a id="downloadPdf" href="#" target="_blank">Download Payslip (PDF)</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Saved Payslips</h2>
+      <ul id="payslipList"></ul>
+    </section>
+
+    <footer>
+      <p>Prototype — verify official pay-matrix & tax rules before using for payroll. Official sources: finance.karnataka.gov.in and ctax.karnataka.gov.in</p>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -13,7 +13,7 @@ app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 // Ensure data folder exists
-if (!fs.existsSync(path.join(__dirname, 'data')))) {
+if (!fs.existsSync(path.join(__dirname, 'data'))) {
   fs.mkdirSync(path.join(__dirname, 'data'));
 }
 
@@ -55,7 +55,8 @@ app.post('/api/calculate', (req, res) => {
     const totalDeductions = pf + profTax + otherDed;
 
     // TDS (monthly) computed by taxRules: it annualizes gross and returns monthly TDS
-    const tdsMonthly = taxRules.computeMonthlyTds(gross);
+    // Default regime set to 'new'
+    const tdsMonthly = taxRules.computeMonthlyTds(gross, { regime: 'new', standardDeduction: 75000 });
 
     const totalDeductionsWithTds = totalDeductions + tdsMonthly;
     const netPay = gross - totalDeductionsWithTds;
@@ -107,7 +108,8 @@ app.get('/api/payslip/:id/pdf', (req, res) => {
     res.setHeader('Content-type', 'application/pdf');
     doc.pipe(res);
 
-    doc.fontSize(18).text('Karnataka Government Payslip', { align: 'center' });
+    // Minimal, no-branding header
+    doc.fontSize(14).text('Payslip', { align: 'center' });
     doc.moveDown();
     doc.fontSize(12).text(`Employee: ${row.employee_name}`);
     doc.text(`Designation: ${row.designation}`);

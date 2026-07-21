@@ -1,0 +1,15 @@
+{
+  "levels": {
+    "Level 1": [],
+    "Level 2": [],
+    "Level 3": [],
+    "Level 4": [],
+    "Level 5": [],
+    "Level 6": [],
+    "Level 7": [],
+    "Level 8": [],
+    "Unassigned": []
+  },
+  "source": "placeholder - run scripts/parse_paymatrix.js to populate from PDF",
+  "notes": "This file will be overwritten by scripts/parse_paymatrix.js with parsed paymatrix.json. Manual verification required."
+}
